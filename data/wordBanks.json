@@ -1,0 +1,157 @@
+{
+  "scenes": [
+    {
+      "id": "supermarket",
+      "name": "超市",
+      "words": {
+        "core": [
+          { "pinyin": "shōu yín yuán", "word": "收银员", "category": "人物" },
+          { "pinyin": "huò jià", "word": "货架", "category": "设施" },
+          { "pinyin": "shōu yín tái", "word": "收银台", "category": "设施" },
+          { "pinyin": "gòu wù chē", "word": "购物车", "category": "物品" },
+          { "pinyin": "gòu wù lán", "word": "购物篮", "category": "物品" }
+        ],
+        "items": [
+          { "pinyin": "píng guǒ", "word": "苹果", "category": "物品" },
+          { "pinyin": "niú nǎi", "word": "牛奶", "category": "物品" },
+          { "pinyin": "miàn bāo", "word": "面包", "category": "物品" },
+          { "pinyin": "shǔ piàn", "word": "薯片", "category": "物品" },
+          { "pinyin": "bǐng gān", "word": "饼干", "category": "物品" },
+          { "pinyin": "yǐn liào", "word": "饮料", "category": "物品" },
+          { "pinyin": "kuàng quán shuǐ", "word": "矿泉水", "category": "物品" },
+          { "pinyin": "jī dàn", "word": "鸡蛋", "category": "物品" }
+        ],
+        "environment": [
+          { "pinyin": "chū kǒu", "word": "出口", "category": "环境" },
+          { "pinyin": "rù kǒu", "word": "入口", "category": "环境" },
+          { "pinyin": "biāo qiān", "word": "标签", "category": "环境" },
+          { "pinyin": "jià gé pái", "word": "价格牌", "category": "环境" },
+          { "pinyin": "sù liào dài", "word": "塑料袋", "category": "物品" },
+          { "pinyin": "dēng", "word": "灯", "category": "环境" },
+          { "pinyin": "qiáng", "word": "墙", "category": "环境" }
+        ]
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "医院",
+      "words": {
+        "core": [
+          { "pinyin": "yī shēng", "word": "医生", "category": "人物" },
+          { "pinyin": "hù shi", "word": "护士", "category": "人物" },
+          { "pinyin": "bìng chuáng", "word": "病床", "category": "设施" },
+          { "pinyin": "tīng zhěn qì", "word": "听诊器", "category": "物品" }
+        ],
+        "items": [
+          { "pinyin": "tǐ wēn jì", "word": "体温计", "category": "物品" },
+          { "pinyin": "yào píng", "word": "药瓶", "category": "物品" },
+          { "pinyin": "shū yè píng", "word": "输液瓶", "category": "物品" },
+          { "pinyin": "bìng hào fú", "word": "病号服", "category": "物品" },
+          { "pinyin": "lún yǐ", "word": "轮椅", "category": "设施" },
+          { "pinyin": "dān jià", "word": "担架", "category": "设施" },
+          { "pinyin": "zhēn tǒng", "word": "针筒", "category": "物品" },
+          { "pinyin": "kǒu zhào", "word": "口罩", "category": "物品" }
+        ],
+        "environment": [
+          { "pinyin": "zhěn duàn kǎ", "word": "诊断卡", "category": "物品" },
+          { "pinyin": "qǔ yào chuāng kǒu", "word": "取药窗口", "category": "环境" },
+          { "pinyin": "hòu zhěn tīng", "word": "候诊室", "category": "环境" },
+          { "pinyin": "shǒu shù shì", "word": "手术室", "category": "环境" },
+          { "pinyin": "bái dà guà", "word": "白大褂", "category": "物品" },
+          { "pinyin": "yào", "word": "药", "category": "物品" }
+        ]
+      }
+    },
+    {
+      "id": "park",
+      "name": "公园",
+      "words": {
+        "core": [
+          { "pinyin": "cháng yǐ", "word": "长椅", "category": "设施" },
+          { "pinyin": "qiū qiān", "word": "秋千", "category": "设施" },
+          { "pinyin": "huá tī", "word": "滑梯", "category": "设施" },
+          { "pinyin": "pēn quán", "word": "喷泉", "category": "环境" }
+        ],
+        "items": [
+          { "pinyin": "fēng zheng", "word": "风筝", "category": "物品" },
+          { "pinyin": "lā jī tǒng", "word": "垃圾桶", "category": "物品" },
+          { "pinyin": "pái zi", "word": "牌子", "category": "物品" },
+          { "pinyin": "xiǎo niǎo", "word": "小鸟", "category": "动物" },
+          { "pinyin": "hú dié", "word": "蝴蝶", "category": "动物" },
+          { "pinyin": "mì fēng", "word": "蜜蜂", "category": "动物" }
+        ],
+        "environment": [
+          { "pinyin": "huā cǎo", "word": "花草", "category": "植物" },
+          { "pinyin": "shù mù", "word": "树木", "category": "植物" },
+          { "pinyin": "cǎo dì", "word": "草地", "category": "环境" },
+          { "pinyin": "tiān kōng", "word": "天空", "category": "环境" },
+          { "pinyin": "chí táng", "word": "池塘", "category": "环境" },
+          { "pinyin": "xiǎo qiáo", "word": "小桥", "category": "设施" },
+          { "pinyin": "lù dēng", "word": "路灯", "category": "设施" },
+          { "pinyin": "yún", "word": "云", "category": "环境" }
+        ]
+      }
+    },
+    {
+      "id": "restaurant",
+      "name": "餐厅",
+      "words": {
+        "core": [
+          { "pinyin": "chú shī", "word": "厨师", "category": "人物" },
+          { "pinyin": "fú wù yuán", "word": "服务员", "category": "人物" },
+          { "pinyin": "cān zhuō", "word": "餐桌", "category": "设施" },
+          { "pinyin": "yǐ zi", "word": "椅子", "category": "设施" }
+        ],
+        "items": [
+          { "pinyin": "cài dān", "word": "菜单", "category": "物品" },
+          { "pinyin": "wǎn", "word": "碗", "category": "物品" },
+          { "pinyin": "kuài zi", "word": "筷子", "category": "物品" },
+          { "pinyin": "sháo zi", "word": "勺子", "category": "物品" },
+          { "pinyin": "bēi zi", "word": "杯子", "category": "物品" },
+          { "pinyin": "pán zi", "word": "盘子", "category": "物品" },
+          { "pinyin": "fàn", "word": "饭", "category": "物品" },
+          { "pinyin": "miàn", "word": "面", "category": "物品" }
+        ],
+        "environment": [
+          { "pinyin": "chú fáng", "word": "厨房", "category": "环境" },
+          { "pinyin": "shōu yín tái", "word": "收银台", "category": "设施" },
+          { "pinyin": "cān jīn zhǐ shì pái", "word": "餐巾纸", "category": "物品" },
+          { "pinyin": "zhuō bù", "word": "桌布", "category": "物品" },
+          { "pinyin": "dēng", "word": "灯", "category": "环境" },
+          { "pinyin": "chú àn", "word": "橱柜", "category": "设施" }
+        ]
+      }
+    },
+    {
+      "id": "school",
+      "name": "学校",
+      "words": {
+        "core": [
+          { "pinyin": "lǎo shī", "word": "老师", "category": "人物" },
+          { "pinyin": "tóng xué", "word": "同学", "category": "人物" },
+          { "pinyin": "jiào shì", "word": "教室", "category": "环境" },
+          { "pinyin": "hēi bǎn", "word": "黑板", "category": "物品" }
+        ],
+        "items": [
+          { "pinyin": "shū bāo", "word": "书包", "category": "物品" },
+          { "pinyin": "bǐ", "word": "笔", "category": "物品" },
+          { "pinyin": "qiān bǐ", "word": "铅笔", "category": "物品" },
+          { "pinyin": "gèng bǐ", "word": "钢笔", "category": "物品" },
+          { "pinyin": "xiàng pí", "word": "橡皮", "category": "物品" },
+          { "pinyin": "zhí běn", "word": "作业本", "category": "物品" },
+          { "pinyin": "shū", "word": "书", "category": "物品" },
+          { "pinyin": "kè zhuō", "word": "课桌", "category": "设施" }
+        ],
+        "environment": [
+          { "pinyin": "yǐ zi", "word": "椅子", "category": "设施" },
+          { "pinyin": "jiǎng tái", "word": "讲台", "category": "设施" },
+          { "pinyin": "tú shū guǎn", "word": "图书馆", "category": "环境" },
+          { "pinyin": "cāo chǎng", "word": "操场", "category": "环境" },
+          { "pinyin": "guó qí", "word": "国旗", "category": "物品" },
+          { "pinyin": "mén", "word": "门", "category": "环境" },
+          { "pinyin": "chuāng", "word": "窗", "category": "环境" }
+        ]
+      }
+    }
+  ]
+}
