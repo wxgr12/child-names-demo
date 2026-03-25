@@ -79,7 +79,9 @@ export default function Home() {
 
   // 生成图片
   const handleGenerateImage = async () => {
-    if (!prompt) {
+ 
+    
+  if (!prompt) {
       setErrorMsg('请先生成提示词');
       return;
     }
@@ -111,34 +113,53 @@ export default function Home() {
 
   // 轮询任务状态
   const pollTaskStatus = (tid) => {
+    let pollCount = 0;
+    const maxPolls = 200; // 最多轮询200次
+    const pollInterval = 3000; // 3秒一次，总共约10分钟
+
     const interval = setInterval(async () => {
+      pollCount++;
+
       try {
         const res = await fetch(`/api/task/${tid}`);
         const data = await res.json();
 
         if (data.code === 200) {
-          console.log('轮询返回:', data.data);
+          console.log(`轮询 #${pollCount}:`, data.data);
           const { state, imageUrl: url, failMsg, _debug } = data.data;
           console.log('state:', state, 'imageUrl:', url, 'debug:', _debug);
 
-          // kie.ai API 返回的状态可能是 'success' 或 'ok'
-          if (state === 'success' || state === 'ok') {
+          // kie.ai API 返回的状态可能是 'success', 'ok', 'completed', 'SUCCEEDED', 'done' 等
+          const successStates = ['success', 'ok', 'completed', 'SUCCEEDED', 'done', 'succeeded', 'finished'];
+          const failStates = ['fail', 'failed', 'error', 'failed'];
+
+          if (successStates.includes(state?.toLowerCase())) {
             clearInterval(interval);
             setImageUrl(url);
             setStatus('success');
-          } else if (state === 'fail') {
+            console.log('任务成功完成！');
+          } else if (failStates.includes(state?.toLowerCase())) {
             clearInterval(interval);
             setStatus('error');
             setErrorMsg(failMsg || '生成图片失败');
+            console.log('任务失败:', failMsg);
+          } else {
+            // 任务还在处理中，继续轮询
+            console.log(`任务进行中 (${state})，继续轮询...`);
           }
         }
       } catch (err) {
         console.error('查询任务状态失败:', err);
       }
-    }, 3000);
 
-    // 30秒后停止轮询
-    setTimeout(() => clearInterval(interval), 30000);
+      // 超过最大轮询次数才停止
+      if (pollCount >= maxPolls) {
+        clearInterval(interval);
+        setStatus('error');
+        setErrorMsg('等待时间过长，请重试');
+        console.log('轮询次数已达上限，停止轮询');
+      }
+    }, pollInterval);
   };
 
   // 下载图片

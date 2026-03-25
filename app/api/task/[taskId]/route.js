@@ -25,38 +25,84 @@ export async function GET(request, { params }) {
 
     const result = await response.json();
 
+    console.log('=== KIE AI API 原始返回 ===');
+    console.log('status:', response.status);
+    console.log('完整返回:', JSON.stringify(result, null, 2));
+
     if (result.code === 200) {
       let imageUrl = null;
+      let taskState = result.data.state || result.data.status || result.data.taskState || result.data.stateText || 'unknown';
+
       // 调试：打印完整的返回数据
       console.log('=== 任务查询结果 ===');
-      console.log('state:', result.data.state);
+      console.log('所有可能的状态字段:');
+      console.log('  - state:', result.data.state);
+      console.log('  - status:', result.data.status);
+      console.log('  - taskState:', result.data.taskState);
+      console.log('  - stateText:', result.data.stateText);
+      console.log('  - data:', result.data);
       console.log('resultJson:', result.data.resultJson);
-      console.log('full data:', JSON.stringify(result.data, null, 2));
+      console.log('完整 data:', JSON.stringify(result.data, null, 2));
 
-      // kie.ai API 返回的状态可能是 'success' 或 'ok'
-      const isSuccess = result.data.state === 'success' || result.data.state === 'ok';
-      if (isSuccess && result.data.resultJson) {
+      // 尝试从多个字段获取状态
+      const state = result.data.state || result.data.status || result.data.taskState || result.data.stateText;
+
+      // kie.ai API 返回的状态可能是 'success', 'ok', 'completed', 'SUCCEEDED', 'done' 等
+      const successStates = ['success', 'ok', 'completed', 'SUCCEEDED', 'done', 'succeeded', 'finished'];
+      const isSuccess = successStates.includes(state?.toLowerCase());
+
+      console.log('检测到的状态:', state, 'isSuccess:', isSuccess);
+
+      // 如果有 resultJson，尝试解析
+      if (result.data.resultJson) {
         try {
           const resultData = JSON.parse(result.data.resultJson);
           console.log('解析后的 resultData:', resultData);
           // 尝试多种可能的字段名
-          imageUrl = resultData.resultUrls?.[0] || resultData.resultUrl || resultData.url || resultData.imageUrl || null;
-          console.log('提取的 imageUrl:', imageUrl);
+          imageUrl = resultData.resultUrls?.[0]
+            || resultData.resultUrl
+            || resultData.url
+            || resultData.imageUrl
+            || resultData.images?.[0]
+            || resultData.output
+            || resultData.data
+            || resultData.output_url
+            || resultData.image
+            || (Array.isArray(resultData) ? resultData[0] : null)
+            || null;
+          console.log('从 resultJson 提取的 imageUrl:', imageUrl);
         } catch (e) {
           console.error('解析 resultJson 失败:', e);
         }
+      }
+
+      // 如果从 resultJson 没找到图片，尝试从其他字段找
+      if (!imageUrl) {
+        console.log('从 resultJson 未找到图片，尝试其他字段...');
+        imageUrl = result.data.imageUrl
+          || result.data.url
+          || result.data.output
+          || result.data.result
+          || result.data.image
+          || result.data.images?.[0]
+          || null;
+        console.log('从其他字段提取的 imageUrl:', imageUrl);
       }
 
       const jsonResponse = NextResponse.json({
         code: 200,
         data: {
           taskId: result.data.taskId,
-          state: result.data.state,
+          state: taskState,
           imageUrl: imageUrl,
-          failMsg: result.data.failMsg,
+          failMsg: result.data.failMsg || result.data.errorMsg,
           // 调试：返回原始数据
           _debug: {
-            resultJson: result.data.resultJson
+            rawResult: result,
+            resultJson: result.data.resultJson,
+            state: state,
+            isSuccess: isSuccess,
+            foundImageUrl: imageUrl
           }
         }
       });
