@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import './globals.css';
 
-const CORRECT_PASSWORD = '2183503';
+const CORRECT_PASSWORD = process.env.NEXT_PUBLIC_ACCESS_PASSWORD;
 const SCENE_ICONS = {
   supermarket: '🛒',
   hospital: '🏥',
