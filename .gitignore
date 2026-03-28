@@ -31,4 +31,4 @@ yarn-error.log*
 Thumbs.db
 
 # Claude Code 缓存
-.claude
+.claude/
