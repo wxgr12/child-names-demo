@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import './globals.css';
 
+const CORRECT_PASSWORD = '2183503';
 const SCENE_ICONS = {
   supermarket: '🛒',
   hospital: '🏥',
@@ -22,6 +23,33 @@ export default function Home() {
   const [status, setStatus] = useState(''); // '', 'generating', 'success', 'error'
   const [errorMsg, setErrorMsg] = useState('');
   const [showPrompt, setShowPrompt] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [password, setPassword] = useState('');
+
+  // 检查是否已验证过
+  useEffect(() => {
+    const saved = localStorage.getItem('authenticated');
+    if (saved === 'true') {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  // 验证密码
+  const handlePasswordSubmit = (e) => {
+    e.preventDefault();
+    if (password === CORRECT_PASSWORD) {
+      setIsAuthenticated(true);
+      localStorage.setItem('authenticated', 'true');
+    } else {
+      alert('密码错误，请重试');
+    }
+  };
+
+  // 退出登录
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    localStorage.removeItem('authenticated');
+  };
 
   // 获取场景列表
   useEffect(() => {
@@ -183,141 +211,161 @@ export default function Home() {
 
   return (
     <div className="container">
-      <div className="header">
-        <h1>📚 儿童识字小报生成器</h1>
-        <p>选择场景，输入标题，自动生成可爱的识字小报</p>
-      </div>
-
-      <div className="card">
-        {/* 场景选择 */}
-        <div className="form-group">
-          <label>选择场景</label>
-          <div className="scene-cards">
-            {scenes.map(scene => (
-              <div
-                key={scene.id}
-                className={`scene-card ${selectedScene === scene.id ? 'selected' : ''}`}
-                onClick={() => setSelectedScene(scene.id)}
-              >
-                <div className="icon">{SCENE_ICONS[scene.id]}</div>
-                <div className="name">{scene.name}</div>
-              </div>
-            ))}
+      {!isAuthenticated ? (
+        <div className="password-screen">
+          <div className="password-box">
+            <h2>🔒 儿童识字小报生成器</h2>
+            <p>请输入访问密码</p>
+            <form onSubmit={handlePasswordSubmit}>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="请输入密码"
+              />
+              <button type="submit" className="btn">确认</button>
+            </form>
           </div>
         </div>
+      ) : (
+        <>
+          <div className="header">
+            <h1>📚 儿童识字小报生成器</h1>
+            <button className="logout-btn" onClick={handleLogout}>退出</button>
+          </div>
 
-        {/* 标题输入 */}
-        <div className="form-group">
-          <label htmlFor="title">小报标题</label>
-          <input
-            id="title"
-            type="text"
-            placeholder="例如：走进超市、快乐医院"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-        </div>
-
-        {/* 词库预览 */}
-        {words && (
-          <div className="words-preview">
-            <h4>📝 词库预览 ({scenes.find(s => s.id === selectedScene)?.name})</h4>
-            {words.core && words.core.length > 0 && (
-              <div className="words-grid">
-                {words.core.map((w, i) => (
-                  <span key={i} className="word-tag">
-                    <span className="pinyin">{w.pinyin}</span>
-                    <span className="word">{w.word}</span>
-                  </span>
+          <div className="card">
+            {/* 场景选择 */}
+            <div className="form-group">
+              <label>选择场景</label>
+              <div className="scene-cards">
+                {scenes.map(scene => (
+                  <div
+                    key={scene.id}
+                    className={`scene-card ${selectedScene === scene.id ? 'selected' : ''}`}
+                    onClick={() => setSelectedScene(scene.id)}
+                  >
+                    <div className="icon">{SCENE_ICONS[scene.id]}</div>
+                    <div className="name">{scene.name}</div>
+                  </div>
                 ))}
               </div>
-            )}
-            {words.items && words.items.length > 0 && (
-              <div className="words-grid" style={{ marginTop: '10px' }}>
-                {words.items.map((w, i) => (
-                  <span key={i} className="word-tag">
-                    <span className="pinyin">{w.pinyin}</span>
-                    <span className="word">{w.word}</span>
-                  </span>
-                ))}
+            </div>
+
+            {/* 标题输入 */}
+            <div className="form-group">
+              <label htmlFor="title">小报标题</label>
+              <input
+                id="title"
+                type="text"
+                placeholder="例如：走进超市、快乐医院"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+              />
+            </div>
+
+            {/* 词库预览 */}
+            {words && (
+              <div className="words-preview">
+                <h4>📝 词库预览 ({scenes.find(s => s.id === selectedScene)?.name})</h4>
+                {words.core && words.core.length > 0 && (
+                  <div className="words-grid">
+                    {words.core.map((w, i) => (
+                      <span key={i} className="word-tag">
+                        <span className="pinyin">{w.pinyin}</span>
+                        <span className="word">{w.word}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {words.items && words.items.length > 0 && (
+                  <div className="words-grid" style={{ marginTop: '10px' }}>
+                    {words.items.map((w, i) => (
+                      <span key={i} className="word-tag">
+                        <span className="pinyin">{w.pinyin}</span>
+                        <span className="word">{w.word}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {words.environment && words.environment.length > 0 && (
+                  <div className="words-grid" style={{ marginTop: '10px' }}>
+                    {words.environment.map((w, i) => (
+                      <span key={i} className="word-tag">
+                        <span className="pinyin">{w.pinyin}</span>
+                        <span className="word">{w.word}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
-            {words.environment && words.environment.length > 0 && (
-              <div className="words-grid" style={{ marginTop: '10px' }}>
-                {words.environment.map((w, i) => (
-                  <span key={i} className="word-tag">
-                    <span className="pinyin">{w.pinyin}</span>
-                    <span className="word">{w.word}</span>
-                  </span>
-                ))}
+
+            {/* 错误提示 */}
+            {errorMsg && <div className="error">{errorMsg}</div>}
+
+            {/* 按钮 */}
+            <div className="actions">
+              <button className="btn" onClick={handleGeneratePrompt}>
+                生成提示词
+              </button>
+              {prompt && (
+                <div className="btn-group">
+                  <button className="btn btn-secondary" onClick={() => setShowPrompt(!showPrompt)}>
+                    {showPrompt ? '隐藏提示词' : '查看提示词'}
+                  </button>
+                  <button
+                    className="btn"
+                    onClick={handleGenerateImage}
+                    disabled={status === 'generating'}
+                  >
+                    {status === 'generating' ? '生成中...' : '生成图片'}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 提示词预览 */}
+          {showPrompt && prompt && (
+            <div className="card">
+              <div className="prompt-preview">
+                <h4>📄 生成的提示词</h4>
+                <pre>{prompt}</pre>
               </div>
-            )}
-          </div>
-        )}
-
-        {/* 错误提示 */}
-        {errorMsg && <div className="error">{errorMsg}</div>}
-
-        {/* 按钮 */}
-        <div className="actions">
-          <button className="btn" onClick={handleGeneratePrompt}>
-            生成提示词
-          </button>
-          {prompt && (
-            <>
-              <button className="btn btn-secondary" onClick={() => setShowPrompt(!showPrompt)}>
-                {showPrompt ? '隐藏提示词' : '查看提示词'}
-              </button>
-              <button
-                className="btn"
-                onClick={handleGenerateImage}
-                disabled={status === 'generating'}
-              >
-                {status === 'generating' ? '生成中...' : '生成图片'}
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* 提示词预览 */}
-      {showPrompt && prompt && (
-        <div className="card">
-          <div className="prompt-preview">
-            <h4>📄 生成的提示词</h4>
-            <pre>{prompt}</pre>
-          </div>
-        </div>
-      )}
-
-      {/* 生成结果 */}
-      {(status === 'generating' || status === 'success' || status === 'error') && (
-        <div className="card result-section">
-          <h3>🖼️ 生成结果</h3>
-
-          <div className="image-container">
-            {status === 'generating' && (
-              <>
-                <div className="spinner"></div>
-                <p className="loading">正在生成图片，请稍候...</p>
-              </>
-            )}
-            {status === 'success' && imageUrl && (
-              <img src={imageUrl} alt="识字小报" />
-            )}
-          </div>
-
-          {status === 'success' && (
-            <div className="buttons">
-              <button className="btn download-btn" onClick={handleDownload}>
-                ⬇️ 下载图片
-              </button>
-              <button className="btn btn-secondary" onClick={handleReset}>
-                🔄 重新生成
-              </button>
             </div>
           )}
-        </div>
+
+          {/* 生成结果 */}
+          {(status === 'generating' || status === 'success' || status === 'error') && (
+            <div className="card result-section">
+              <h3>🖼️ 生成结果</h3>
+
+              <div className="image-container">
+                {status === 'generating' && (
+                  <div>
+                    <div className="spinner"></div>
+                    <p className="loading">正在生成图片，请稍候...</p>
+                  </div>
+                )}
+                {status === 'success' && imageUrl && (
+                  <img src={imageUrl} alt="识字小报" />
+                )}
+              </div>
+
+              {status === 'success' && (
+                <div className="buttons">
+                  <button className="btn download-btn" onClick={handleDownload}>
+                    ⬇️ 下载图片
+                  </button>
+                  <button className="btn btn-secondary" onClick={handleReset}>
+                    🔄 重新生成
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

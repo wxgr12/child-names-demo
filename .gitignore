@@ -1,0 +1,34 @@
+# 环境变量文件（包含 API Key，绝对不能上传！）
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Next.js 构建缓存
+.next
+out
+build
+
+# 依赖包（别人会自己安装）
+node_modules
+
+# 日志文件
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 编辑器配置
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS 生成的文件
+.DS_Store
+Thumbs.db
+
+# Claude Code 缓存
+.claude
